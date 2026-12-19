@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>RouteLoom · 海岬交通模拟器</title>
+    <!--css-->
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#ff6937" />
+          <path
+            d="M10 29 L10 18 Q10 11 17 11 H30 M30 11 V23 Q30 29 24 29 H10"
+            stroke="white"
+            stroke-width="3.5"
+            fill="none"
+          />
+          <circle cx="10" cy="29" r="4" fill="white" />
+          <circle cx="30" cy="11" r="4" fill="white" /></svg
+        >RouteLoom
+      </div>
+      <span>海岬轨道交通　/　运行模拟</span>
+      <div class="push"></div>
+      <button id="reset">重置场景</button><button id="export">导出行程 ↓</button>
+    </header>
+    <main>
+      <aside>
+        <div class="title">
+          <h1>换乘规划</h1>
+          <small>TRIP PLANNER</small>
+        </div>
+        <div id="places">
+          <label
+            ><i>A</i
+            ><select id="from" aria-label="起点"></select></label
+          ><label
+            ><i>B</i
+            ><select id="to" aria-label="终点"></select></label
+          ><button id="swap" aria-label="交换起终点">⇅</button>
+        </div>
+        <div class="inputs">
+          <label>出发时间<input id="depart" type="time" value="08:00" /></label
+          ><label
+            >换乘预留<select id="buffer">
+              <option value="0">0 分钟</option>
+              <option value="3">3 分钟</option>
+              <option value="5">5 分钟</option>
+              <option value="8">8 分钟</option>
+            </select></label
+          ><label
+            >最多换乘<select id="cap">
+              <option value="0">直达</option>
+              <option value="1">1 次</option>
+              <option value="2">2 次</option>
+              <option value="4">4 次</option>
+            </select></label
+          >
+        </div>
+        <div id="options"></div>
+        <div id="itinerary" aria-live="polite"></div>
+      </aside>
+      <section>
+        <div class="mapbar">
+          <b>海岬市　<span>HAIJIAO</span></b>
+          <div class="push"></div>
+          <span>点站名设置</span><button id="setFrom">起点</button><button id="setTo">终点</button>
+        </div>
+        <div id="canvas">
+          <svg
+            id="map"
+            viewBox="0 0 860 580"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="虚构海岬市线路示意图"
+          ></svg>
+        </div>
+        <div class="ops">
+          <div class="title">
+            <h2>模拟线路停运</h2>
+            <span id="impact"></span>
+          </div>
+          <div id="switches"></div>
+          <p>点击线路切换运行状态　 ·　 站点、班次和运行时间均为虚构数据，仅供模拟。</p>
+        </div>
+      </section>
+    </main>
+    <!--app-->
+  </body>
+</html>
